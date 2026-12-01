@@ -16,7 +16,10 @@ data ArtworkId = ArtworkId Text Day
 instance FromJSON ArtworkId where
   parseJSON = withText "artwork id" $ \txt ->
     case parseTimeM False defaultTimeLocale "%0Y%m%d" (T.unpack (T.take 8 txt)) of
-      Nothing -> fail $ T.unpack txt ++ " is not a valid artwork identifier (it must start with YYYYMMDD)"
+      Nothing ->
+        fail $
+          T.unpack txt
+            ++ " is not a valid artwork identifier (it must start with YYYYMMDD)"
       Just day -> pure (ArtworkId txt day)
 
 instance ToJSON ArtworkId where

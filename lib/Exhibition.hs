@@ -9,7 +9,6 @@ module Exhibition
   )
 where
 
-import Artwork.Id (ArtworkId)
 import Crypto.Hash qualified as Hash
 import Crypto.Hash.Algorithms (SHA256)
 import Data.Aeson
@@ -21,6 +20,8 @@ import Data.Set qualified as Set
 import Data.Text (Text)
 import Data.Text.Lazy qualified as TL
 import Data.Time
+
+import Artwork.Id (ArtworkId)
 import Utils (parseDay, renderDay)
 
 -- | Information about an exhibition.

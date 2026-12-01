@@ -17,7 +17,7 @@ getMatchingFiles = getDirectoryFiles "" . pure
 newCache' :: (() -> Action v) -> Rules (Action v)
 newCache' = fmap ($ ()) . newCache
 
-parseDay :: (MonadFail m) => Text -> m Day
+parseDay :: MonadFail m => Text -> m Day
 parseDay = parseTimeM False defaultTimeLocale "%F" . T.unpack
 
 renderDay :: Day -> String

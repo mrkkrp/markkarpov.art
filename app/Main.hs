@@ -5,8 +5,6 @@
 
 module Main (main) where
 
-import Artwork (Artwork (..))
-import Artwork qualified
 import Control.Lens hiding ((.=), (<.>))
 import Control.Monad
 import Control.Monad.IO.Class
@@ -33,6 +31,10 @@ import Data.Vector qualified as V
 import Data.Yaml qualified as Y
 import Development.Shake hiding (Verbosity (..))
 import Development.Shake.FilePath
+import Text.Mustache
+
+import Artwork (Artwork (..))
+import Artwork qualified
 import Essay (Essay (..))
 import Exhibition (Exhibition (..))
 import Exhibition.PerYear (ExhibitionPerYear (..))
@@ -40,7 +42,6 @@ import Markdown qualified
 import Medium qualified
 import Route (Route)
 import Route qualified
-import Text.Mustache
 import Utils (getMatchingFiles, newCache')
 
 ----------------------------------------------------------------------------
@@ -141,7 +142,9 @@ main = shakeArgs shakeOptions $ do
     exhibitions <- exhibitionCache
     artworks <- artworkCache
     templates <- templateCache
-    thisExhibition <- case find ((== thisExhibitionDigest) . exhibitionDigest) exhibitions of
+    thisExhibition <- case find
+      ((== thisExhibitionDigest) . exhibitionDigest)
+      exhibitions of
       Nothing ->
         fail $
           "Trying to build " ++ output ++ " but no matching exhibitions found"
@@ -247,7 +250,7 @@ selectTemplate :: PName -> Template -> Template
 selectTemplate name t = t{templateActual = name}
 
 renderAndWrite ::
-  (MonadIO m) =>
+  MonadIO m =>
   -- | Templates to use
   Template ->
   -- | Names of templates, in order
@@ -291,10 +294,10 @@ mkContext = foldl1' f
 mkTitle :: MenuItem -> Value
 mkTitle = provideAs "title" . menuItemTitle
 
-provideAs :: (ToJSON v) => Text -> v -> Value
+provideAs :: ToJSON v => Text -> v -> Value
 provideAs k v = Object (KeyMap.singleton (Key.fromText k) (toJSON v))
 
-cacheYamlFile :: (FromJSON v) => FilePath -> Rules (Action v)
+cacheYamlFile :: FromJSON v => FilePath -> Rules (Action v)
 cacheYamlFile yamlFile = newCache' $ \() -> do
   need [yamlFile]
   r <- liftIO (Y.decodeFileEither yamlFile)
@@ -307,7 +310,7 @@ getMdHelper env path = do
   txt <- liftIO (T.readFile path)
   Markdown.render env txt path
 
-interpretValue :: (FromJSON v) => Value -> Action v
+interpretValue :: FromJSON v => Value -> Action v
 interpretValue v =
   case fromJSON v of
     Error str -> fail str

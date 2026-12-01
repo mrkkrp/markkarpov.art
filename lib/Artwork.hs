@@ -7,11 +7,12 @@ module Artwork
   )
 where
 
-import Artwork.Id (ArtworkId)
-import Artwork.Id qualified
 import Data.Aeson
 import Data.Text (Text)
 import Data.Time
+
+import Artwork.Id (ArtworkId)
+import Artwork.Id qualified
 import Medium (Medium (..))
 import PhotoMetadata (PhotoMetadata)
 import Utils (renderDay)

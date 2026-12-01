@@ -9,6 +9,7 @@ where
 import Data.Aeson
 import Data.List.NonEmpty (NonEmpty)
 import Data.Time
+
 import Exhibition (Exhibition)
 import Route (WithPage)
 

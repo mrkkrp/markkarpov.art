@@ -17,11 +17,13 @@ import Data.Scientific qualified as Scientific
 import Data.Text (Text)
 import Data.Text qualified as T
 
-data PhotoMetadata = forall (camera :: Camera). (KnownCamera camera) => PhotoMetadata
-  { camera :: Proxy camera,
-    lens :: Lens camera,
-    film :: Film
-  }
+data PhotoMetadata = forall (camera :: Camera).
+  KnownCamera camera =>
+  PhotoMetadata
+    { camera :: Proxy camera,
+      lens :: Lens camera,
+      film :: Film
+    }
 
 instance FromJSON PhotoMetadata where
   parseJSON = withObject "photo metadata" $ \o -> do
@@ -35,7 +37,11 @@ instance FromJSON PhotoMetadata where
 instance ToJSON PhotoMetadata where
   toJSON PhotoMetadata{..} =
     toJSON $
-      cameraPretty camera <> " + " <> lensPretty lens <> " + " <> filmPretty film
+      cameraPretty camera
+        <> " + "
+        <> lensPretty lens
+        <> " + "
+        <> filmPretty film
 
 data Camera
   = PentaxSV
@@ -119,13 +125,22 @@ instance FromJSON (Lens 'NikonF2AS) where
   parseJSON = parseLens [(35, Nikkor35mm), (50, Nikkor50mm), (85, Nikkor85mm)]
 
 instance FromJSON (Lens 'Hasselblad503cx) where
-  parseJSON = parseLens [(60, CarlZeiss60mm), (80, CarlZeiss80mm), (150, CarlZeiss150mm)]
+  parseJSON =
+    parseLens [(60, CarlZeiss60mm), (80, CarlZeiss80mm), (150, CarlZeiss150mm)]
 
 instance FromJSON (Lens 'MamiyaRB67ProS) where
-  parseJSON = parseLens [(65, MamiyaSekor65mm), (90, MamiyaSekor90mm), (180, MamiyaSekor180mm)]
+  parseJSON =
+    parseLens
+      [(65, MamiyaSekor65mm), (90, MamiyaSekor90mm), (180, MamiyaSekor180mm)]
 
 instance FromJSON (Lens 'MamiyaUniversalPress) where
-  parseJSON = parseLens [(50, MamiyaSekor50mm), (75, MamiyaSekor75mm), (100, MamiyaSekor100mm), (150, MamiyaSekor150mm)]
+  parseJSON =
+    parseLens
+      [ (50, MamiyaSekor50mm),
+        (75, MamiyaSekor75mm),
+        (100, MamiyaSekor100mm),
+        (150, MamiyaSekor150mm)
+      ]
 
 instance FromJSON (Lens 'HarmanTitan4x5) where
   parseJSON = parseLens [(72, Cone72mm), (110, Cone110mm), (150, Cone150mm)]

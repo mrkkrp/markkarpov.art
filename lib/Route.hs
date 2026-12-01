@@ -30,6 +30,7 @@ import Data.Set qualified as Set
 import Data.Time
 import Development.Shake
 import Development.Shake.FilePath
+
 import Utils (getMatchingFiles, newCache')
 
 -- | A route on the site that can be built. The type variable @i@ is either
@@ -131,7 +132,7 @@ essayPattern = "essay/*.md"
 -- inner type generates.
 data WithPage a = WithPage FilePath a
 
-instance (ToJSON a) => ToJSON (WithPage a) where
+instance ToJSON a => ToJSON (WithPage a) where
   toJSON (WithPage page' a) =
     case toJSON a of
       Object keyMap ->

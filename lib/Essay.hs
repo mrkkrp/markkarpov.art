@@ -6,6 +6,7 @@ module Essay (Essay (..)) where
 import Data.Aeson
 import Data.Text (Text)
 import Data.Time
+
 import Utils (parseDay, renderDay)
 
 -- | Information about an essay.
